@@ -1,0 +1,29 @@
+# 本地配置
+conf/mysql.properties
+
+# 数据文件
+data/raw/
+data/replay/
+data/ods/
+data/check/
+*.csv
+*.parquet
+
+# 运行产物
+*.db
+*.sqlite3
+*.log
+output/
+
+# 环境
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.build/
+
+# 系统
+.DS_Store
+Thumbs.db

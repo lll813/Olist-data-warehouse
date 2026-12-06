@@ -1,0 +1,43 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "channel": 1 },
+      "errorLimit": { "record": 0, "percentage": 0.02 }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "${exportdir}",
+            "defaultFS": "hdfs://hadoop100:8020",
+            "fileType": "text",
+            "encoding": "UTF-8",
+            "fieldDelimiter": "\t",
+            "nullFormat": "\\N",
+            "column": ["*"]
+          }
+        },
+        "writer": {
+          "name": "mysqlwriter",
+          "parameter": {
+            "username": "olist_dw",
+            "password": "YOUR_PASSWORD",
+            "writeMode": "insert",
+            "preSql": ["TRUNCATE TABLE ads_gmv_monthly"],
+            "column": [
+              "yr", "mon", "ym", "gmv", "order_count",
+              "item_count", "avg_order_value", "mom_growth"
+            ],
+            "connection": [
+              {
+                "jdbcUrl": "jdbc:mysql://YOUR_MYSQL_HOST:3306/olist_report?useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true&useSSL=false",
+                "table": ["ads_gmv_monthly"]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
